@@ -1,0 +1,57 @@
+{
+    "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+    "type": "app",
+    "name": "Bosphorus Pulse",
+    "id": "muhammetfatihengin-bosphoruspulse-app",
+    "autoEnabled": true,
+    "info": {
+        "keywords": [
+            "anomaly detection",
+            "ai",
+            "websocket",
+            "istanbul",
+            "sensors"
+        ],
+        "description": "Live Bosphorus sensor data source, three panels and an in-browser AI anomaly auditor. Developed by Muhammet Fatih Engin.",
+        "author": {
+            "name": "Muhammet Fatih Engin"
+        },
+        "logos": {
+            "small": "img/logo.svg",
+            "large": "img/logo.svg"
+        },
+        "screenshots": [],
+        "version": "1.0.0",
+        "updated": "2026-12-24"
+    },
+    "includes": [
+        {
+            "type": "page",
+            "name": "About",
+            "path": "/a/muhammetfatihengin-bosphoruspulse-app",
+            "addToNav": true,
+            "defaultNav": true
+        },
+        {
+            "type": "datasource",
+            "name": "Bosphorus Pulse"
+        },
+        {
+            "type": "panel",
+            "name": "Sentinel"
+        },
+        {
+            "type": "panel",
+            "name": "Rhythm"
+        },
+        {
+            "type": "panel",
+            "name": "Station Board"
+        }
+    ],
+    "dependencies": {
+        "grafanaDependency": ">=12.4.0",
+        "plugins": []
+    },
+    "buildMode": "production"
+}

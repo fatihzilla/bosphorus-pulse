@@ -1,0 +1,344 @@
+{
+  "uid": "bosphorus-live",
+  "title": "Bosphorus Pulse: live",
+  "description": "Live simulated stations with faults injected on purpose. Developed by Muhammet Fatih Engin.",
+  "tags": [
+    "bosphorus-pulse"
+  ],
+  "schemaVersion": 41,
+  "version": 1,
+  "editable": true,
+  "graphTooltip": 1,
+  "liveNow": false,
+  "refresh": "1m",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "templating": {
+    "list": [
+      {
+        "name": "station",
+        "label": "Station",
+        "type": "query",
+        "datasource": {
+          "type": "muhammetfatihengin-bosphoruspulse-datasource",
+          "uid": "bosphorus-pulse"
+        },
+        "query": "stations",
+        "definition": "stations",
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "options": [],
+        "sort": 0,
+        "hide": 0,
+        "skipUrlSync": false,
+        "regex": ""
+      }
+    ]
+  },
+  "annotations": {
+    "list": [
+      {
+        "name": "Injected faults",
+        "enable": true,
+        "hide": false,
+        "iconColor": "orange",
+        "datasource": {
+          "type": "muhammetfatihengin-bosphoruspulse-datasource",
+          "uid": "bosphorus-pulse"
+        },
+        "target": {
+          "refId": "Anno",
+          "datasource": {
+            "type": "muhammetfatihengin-bosphoruspulse-datasource",
+            "uid": "bosphorus-pulse"
+          },
+          "source": "faults",
+          "metric": "pm25",
+          "stations": [
+            "$station"
+          ],
+          "step": 2,
+          "bucket": "none",
+          "bucketSeconds": 60,
+          "operation": "none"
+        },
+        "filter": {
+          "exclude": false,
+          "ids": [
+            3
+          ]
+        }
+      }
+    ]
+  },
+  "links": [
+    {
+      "title": "Other dashboards",
+      "type": "dashboards",
+      "tags": [
+        "bosphorus-pulse"
+      ],
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": false,
+      "icon": "external link",
+      "targetBlank": false,
+      "tooltip": "",
+      "url": ""
+    }
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "muhammetfatihengin-sentinel-panel",
+      "title": "Sentinel: is it the sensor or the city?",
+      "description": "A small neural network, trained in this browser tab, learns each station. Drag on the chart to zoom.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 14
+      },
+      "datasource": {
+        "type": "muhammetfatihengin-bosphoruspulse-datasource",
+        "uid": "bosphorus-pulse"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "muhammetfatihengin-bosphoruspulse-datasource",
+            "uid": "bosphorus-pulse"
+          },
+          "source": "live",
+          "metric": "pm25",
+          "stations": [],
+          "step": 2,
+          "bucket": "none",
+          "bucketSeconds": 60,
+          "operation": "none"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "muhammetfatihengin-bosphoruspulse-datasource",
+            "uid": "bosphorus-pulse"
+          },
+          "source": "faults",
+          "metric": "pm25",
+          "stations": [],
+          "step": 2,
+          "bucket": "none",
+          "bucketSeconds": 60,
+          "operation": "none"
+        }
+      ],
+      "options": {
+        "budget": 0.5,
+        "language": "en",
+        "showBand": true,
+        "showOthers": true,
+        "showEvents": true,
+        "lineWidth": 2
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "muhammetfatihengin-board-panel",
+      "title": "Stations now (click to filter)",
+      "description": "",
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 8,
+        "h": 10
+      },
+      "datasource": {
+        "type": "muhammetfatihengin-bosphoruspulse-datasource",
+        "uid": "bosphorus-pulse"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "muhammetfatihengin-bosphoruspulse-datasource",
+            "uid": "bosphorus-pulse"
+          },
+          "source": "live",
+          "metric": "pm25",
+          "stations": [],
+          "step": 2,
+          "bucket": "none",
+          "bucketSeconds": 60,
+          "operation": "none"
+        }
+      ],
+      "options": {
+        "statistic": "last",
+        "order": "high",
+        "variable": "station",
+        "showSparkline": true
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "10 s average with true fault times",
+      "description": "Built-in Grafana panel on the Bosphorus Pulse data source.",
+      "gridPos": {
+        "x": 8,
+        "y": 14,
+        "w": 16,
+        "h": 10
+      },
+      "datasource": {
+        "type": "muhammetfatihengin-bosphoruspulse-datasource",
+        "uid": "bosphorus-pulse"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "muhammetfatihengin-bosphoruspulse-datasource",
+            "uid": "bosphorus-pulse"
+          },
+          "source": "live",
+          "metric": "pm25",
+          "stations": [
+            "$station"
+          ],
+          "step": 2,
+          "bucket": "avg",
+          "bucketSeconds": 10,
+          "operation": "none"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "muhammetfatihengin-rhythm-panel",
+      "title": "Rhythm of the last minutes",
+      "description": "",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 14,
+        "h": 9
+      },
+      "datasource": {
+        "type": "muhammetfatihengin-bosphoruspulse-datasource",
+        "uid": "bosphorus-pulse"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "muhammetfatihengin-bosphoruspulse-datasource",
+            "uid": "bosphorus-pulse"
+          },
+          "source": "live",
+          "metric": "pm25",
+          "stations": [],
+          "step": 2,
+          "bucket": "none",
+          "bucketSeconds": 60,
+          "operation": "none"
+        }
+      ],
+      "options": {
+        "layout": "auto",
+        "reducer": "mean",
+        "showValues": false
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "type": "muhammetfatihengin-sentinel-panel",
+      "title": "Same AI on another data source (Grafana TestData)",
+      "description": "Shows that the panel works with any time series data source.",
+      "gridPos": {
+        "x": 14,
+        "y": 24,
+        "w": 10,
+        "h": 9
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "testdata"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "testdata"
+          },
+          "scenarioId": "random_walk",
+          "seriesCount": 3,
+          "spread": 1,
+          "noise": 1,
+          "startValue": 50
+        }
+      ],
+      "options": {
+        "budget": 0.5,
+        "language": "en",
+        "showBand": true,
+        "showOthers": true,
+        "showEvents": false,
+        "lineWidth": 2
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    }
+  ]
+}

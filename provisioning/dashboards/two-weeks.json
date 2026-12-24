@@ -1,0 +1,241 @@
+{
+  "uid": "bosphorus-week",
+  "title": "Bosphorus Pulse: two weeks of real data",
+  "description": "Real hourly data from Open-Meteo (CAMS air quality). Needs internet. The last panel uses the bundled offline sample. Developed by Muhammet Fatih Engin.",
+  "tags": [
+    "bosphorus-pulse"
+  ],
+  "schemaVersion": 41,
+  "version": 1,
+  "editable": true,
+  "graphTooltip": 1,
+  "liveNow": false,
+  "refresh": "",
+  "time": {
+    "from": "now-14d",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "templating": {
+    "list": [
+      {
+        "name": "station",
+        "label": "Station",
+        "type": "query",
+        "datasource": {
+          "type": "muhammetfatihengin-bosphoruspulse-datasource",
+          "uid": "bosphorus-pulse"
+        },
+        "query": "stations",
+        "definition": "stations",
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "options": [],
+        "sort": 0,
+        "hide": 0,
+        "skipUrlSync": false,
+        "regex": ""
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": [
+    {
+      "title": "Other dashboards",
+      "type": "dashboards",
+      "tags": [
+        "bosphorus-pulse"
+      ],
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": false,
+      "icon": "external link",
+      "targetBlank": false,
+      "tooltip": "",
+      "url": ""
+    }
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "muhammetfatihengin-rhythm-panel",
+      "title": "PM2.5 by day and hour (Open-Meteo, real)",
+      "description": "",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 13
+      },
+      "datasource": {
+        "type": "muhammetfatihengin-bosphoruspulse-datasource",
+        "uid": "bosphorus-pulse"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "muhammetfatihengin-bosphoruspulse-datasource",
+            "uid": "bosphorus-pulse"
+          },
+          "source": "openmeteo",
+          "metric": "pm25",
+          "stations": [
+            "$station"
+          ],
+          "step": 2,
+          "bucket": "none",
+          "bucketSeconds": 60,
+          "operation": "none"
+        }
+      ],
+      "options": {
+        "layout": "calendar",
+        "reducer": "mean",
+        "showValues": false
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "muhammetfatihengin-board-panel",
+      "title": "Mean PM2.5 (click to filter)",
+      "description": "",
+      "gridPos": {
+        "x": 14,
+        "y": 0,
+        "w": 10,
+        "h": 13
+      },
+      "datasource": {
+        "type": "muhammetfatihengin-bosphoruspulse-datasource",
+        "uid": "bosphorus-pulse"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "muhammetfatihengin-bosphoruspulse-datasource",
+            "uid": "bosphorus-pulse"
+          },
+          "source": "openmeteo",
+          "metric": "pm25",
+          "stations": [],
+          "step": 2,
+          "bucket": "none",
+          "bucketSeconds": 60,
+          "operation": "none"
+        }
+      ],
+      "options": {
+        "statistic": "mean",
+        "order": "high",
+        "variable": "station",
+        "showSparkline": true
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "muhammetfatihengin-sentinel-panel",
+      "title": "Sentinel on real wind speed",
+      "description": "",
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 24,
+        "h": 12
+      },
+      "datasource": {
+        "type": "muhammetfatihengin-bosphoruspulse-datasource",
+        "uid": "bosphorus-pulse"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "muhammetfatihengin-bosphoruspulse-datasource",
+            "uid": "bosphorus-pulse"
+          },
+          "source": "openmeteo",
+          "metric": "wind",
+          "stations": [],
+          "step": 2,
+          "bucket": "none",
+          "bucketSeconds": 60,
+          "operation": "none"
+        }
+      ],
+      "options": {
+        "budget": 0.5,
+        "language": "en",
+        "showBand": true,
+        "showOthers": true,
+        "showEvents": true,
+        "lineWidth": 2
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "muhammetfatihengin-rhythm-panel",
+      "title": "Offline sample: temperature by day and hour (synthetic)",
+      "description": "",
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 24,
+        "h": 11
+      },
+      "datasource": {
+        "type": "muhammetfatihengin-bosphoruspulse-datasource",
+        "uid": "bosphorus-pulse"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "muhammetfatihengin-bosphoruspulse-datasource",
+            "uid": "bosphorus-pulse"
+          },
+          "source": "sample",
+          "metric": "temperature",
+          "stations": [],
+          "step": 2,
+          "bucket": "none",
+          "bucketSeconds": 60,
+          "operation": "none"
+        }
+      ],
+      "options": {
+        "layout": "calendar",
+        "reducer": "mean",
+        "showValues": true
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    }
+  ]
+}

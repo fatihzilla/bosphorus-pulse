@@ -1,0 +1,26 @@
+{
+    "type": "panel",
+    "name": "Rhythm",
+    "id": "muhammetfatihengin-rhythm-panel",
+    "info": {
+        "description": "Heat map of how values repeat over the hours of the day. Developed by Muhammet Fatih Engin.",
+        "author": {
+            "name": "Muhammet Fatih Engin"
+        },
+        "keywords": [
+            "bosphorus",
+            "sensors"
+        ],
+        "logos": {
+            "small": "img/logo.svg",
+            "large": "img/logo.svg"
+        },
+        "version": "1.0.0",
+        "updated": "2026-12-24"
+    },
+    "dependencies": {
+        "grafanaDependency": ">=12.4.0",
+        "plugins": []
+    },
+    "buildMode": "production"
+}

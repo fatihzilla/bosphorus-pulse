@@ -1,0 +1,31 @@
+# Grafana with the plugin, plus the sensor station that feeds it.
+# Start: docker compose up     Open: http://localhost:3000
+services:
+  grafana:
+    image: grafana/grafana:12.4.18
+    ports:
+      # Local only, because anonymous visitors are admins in this demo.
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - ./dist:/var/lib/grafana/plugins/muhammetfatihengin-bosphoruspulse-app:ro
+      - ./provisioning:/etc/grafana/provisioning:ro
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: 'true'
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_BASIC_ENABLED: 'false'
+      GF_ANALYTICS_REPORTING_ENABLED: 'false'
+      GF_ANALYTICS_CHECK_FOR_UPDATES: 'false'
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/provisioning/dashboards/live.json
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: >-
+        muhammetfatihengin-bosphoruspulse-app,muhammetfatihengin-bosphoruspulse-datasource,muhammetfatihengin-sentinel-panel,muhammetfatihengin-rhythm-panel,muhammetfatihengin-board-panel
+    depends_on:
+      - station
+
+  station:
+    image: node:22-alpine
+    command: node /station/server.mjs
+    init: true
+    ports:
+      - '127.0.0.1:8090:8090'
+    volumes:
+      - ./station:/station:ro

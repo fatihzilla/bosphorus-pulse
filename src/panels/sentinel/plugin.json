@@ -1,0 +1,14 @@
+{
+  "type": "panel",
+  "name": "Sentinel (AI)",
+  "id": "muhammetfatihengin-sentinel-panel",
+  "info": {
+    "description": "Learns each series in the browser, flags anomalies within an alarm budget and says whether the sensor or the city changed. Developed by Muhammet Fatih Engin.",
+    "author": { "name": "Muhammet Fatih Engin" },
+    "keywords": ["bosphorus", "sensors"],
+    "logos": { "small": "img/logo.svg", "large": "img/logo.svg" },
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": { "grafanaDependency": ">=12.4.0", "plugins": [] }
+}

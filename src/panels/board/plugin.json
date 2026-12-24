@@ -1,0 +1,14 @@
+{
+  "type": "panel",
+  "name": "Station Board",
+  "id": "muhammetfatihengin-board-panel",
+  "info": {
+    "description": "Ranks series with sparklines and filters the dashboard on click. Developed by Muhammet Fatih Engin.",
+    "author": { "name": "Muhammet Fatih Engin" },
+    "keywords": ["bosphorus", "sensors"],
+    "logos": { "small": "img/logo.svg", "large": "img/logo.svg" },
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": { "grafanaDependency": ">=12.4.0", "plugins": [] }
+}

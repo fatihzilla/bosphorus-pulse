@@ -1,0 +1,13 @@
+apiVersion: 1
+datasources:
+  - name: Bosphorus Pulse
+    uid: bosphorus-pulse
+    type: muhammetfatihengin-bosphoruspulse-datasource
+    access: proxy
+    isDefault: true
+    jsonData:
+      stationUrl: http://localhost:8090
+  - name: TestData
+    uid: testdata
+    type: grafana-testdata-datasource
+    access: proxy

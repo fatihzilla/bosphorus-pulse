@@ -1,0 +1,52 @@
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+import { t, validateNonEmpty } from '@superset-ui/core';
+import { sharedControls } from '@superset-ui/chart-controls';
+var config = {
+  controlPanelSections: [{
+    label: t('Query'),
+    expanded: true,
+    controlSetRows: [[{
+      name: 'time_column',
+      config: _extends({}, sharedControls.entity, {
+        label: t('Time column'),
+        description: t('Date and time of each reading'),
+        validators: [validateNonEmpty]
+      })
+    }], [{
+      name: 'series_column',
+      config: _extends({}, sharedControls.entity, {
+        label: t('Series column'),
+        description: t('One line per value, for example one per sensor'),
+        validators: []
+      })
+    }], ['metric'], ['adhoc_filters'], [{
+      name: 'row_limit',
+      config: sharedControls.row_limit
+    }]]
+  }, {
+    label: t('Detector'),
+    expanded: true,
+    controlSetRows: [[{
+      name: 'budget',
+      config: {
+        type: 'SliderControl',
+        label: t('Alarm budget (%)'),
+        description: t('Share of ordinary points you accept as alarms'),
+        default: 0.5,
+        min: 0.1,
+        max: 5,
+        step: 0.1,
+        renderTrigger: true
+      }
+    }], [{
+      name: 'show_band',
+      config: {
+        type: 'CheckboxControl',
+        label: t('Show normal range'),
+        default: true,
+        renderTrigger: true
+      }
+    }]]
+  }]
+};
+export default config;
