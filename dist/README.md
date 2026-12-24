@@ -7,6 +7,8 @@ Individual project (one member).
 
 ![Live dashboard](docs/live-dashboard.png)
 
+**[Watch the demo video (92 seconds)](https://youtu.be/1xBlwEucM1s)**
+
 A sensor reports a strange value. Did the sensor break, or did the air really change? A fixed limit cannot tell. Bosphorus Pulse learns what is normal for each station, notices when something is not normal, and then asks the neighbouring stations before it answers. The AI runs in the browser tab, inside the plugin. It needs no API key and sends no data anywhere.
 
 ## Run it
@@ -81,6 +83,7 @@ Precision is the share of alarms that were real faults. F1 combines it with the 
 - The three simple methods have no rule for a frozen sensor. Sentinel does, and that is part of its lead.
 - Conformal prediction promises its error rate only when past and future errors look alike. During long faults this is not true, so the alarm budget is a target and not a guarantee.
 - The first 120 points of a series are used for learning and get no verdict.
+- Neighbours only help when they are independent. Open-Meteo gives one air quality value for a wide area, so nearby stations can share the same number, and their agreement is then weaker evidence.
 
 **Sources of the method:** A. Angelopoulos and S. Bates, [A Gentle Introduction to Conformal Prediction](https://arxiv.org/abs/2107.07511) (2021). I. Gibbs and E. Candès, [Adaptive Conformal Inference Under Distribution Shift](https://arxiv.org/abs/2106.00170) (2021).
 
@@ -101,7 +104,7 @@ Every item of the Bonus Point Guide, and where to find it.
 | Good code        | TypeScript in strict mode, ESLint without warnings, small modules, no AI or chart library                                                                                                                               |
 | Superset         | [`superset/`](superset): chart type named "Muhammet Fatih Engin"                                                                                                                                                        |
 | WebSocket        | [`station/server.mjs`](station/server.mjs) sends, [`station.ts`](src/datasource/station.ts) receives, reconnects and fills the gap                                                                                      |
-| YouTube          | Demo video: _add the link here_                                                                                                                                                                                         |
+| YouTube          | Demo video: <https://youtu.be/1xBlwEucM1s>                                                                                                                                                                              |
 | Test             | 51 unit tests, 4 station tests and 5 browser tests                                                                                                                                                                      |
 | VBB              | Idea: neighbours as witnesses. Method: calibrated alarms, tested against known faults, with limits stated                                                                                                               |
 
@@ -109,11 +112,15 @@ The name "Developed by Muhammet Fatih Engin" is visible in all three panels, the
 
 ## Screenshots
 
-| Two weeks                               | Query editor and options         |
-| --------------------------------------- | -------------------------------- |
-| ![Heat maps](docs/offline-heat-map.png) | ![Editor](docs/panel-editor.png) |
+Two weeks of real data from Open-Meteo:
 
-_How the pictures and the demo video were made: the Grafana parts show the web interface of Grafana 12.4.18, built from its official source code. A small local program stood in for the Grafana server (dashboards, settings and TestData numbers). The Superset pictures come from a complete Superset 4.1.4._
+![Two weeks of real data](docs/two-weeks-real-data.png)
+
+| Offline sample                         | Query editor and options         |
+| -------------------------------------- | -------------------------------- |
+| ![Heat map](docs/offline-heat-map.png) | ![Editor](docs/panel-editor.png) |
+
+_How the pictures were made: the live dashboard and the real data dashboard were captured in Grafana 12.4.18, started with `docker compose up`. The two small pictures and the Grafana part of the video show the same Grafana web interface, built from its official source code, with a small local program in place of the Grafana server. The Superset pictures come from Superset 4.1.4._
 
 ## Superset plugin
 
